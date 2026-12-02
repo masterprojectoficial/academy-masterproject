@@ -1,0 +1,69 @@
+---
+titulo: "DAX no Power BI: As 6 Fórmulas Essenciais Para Criar Indicadores Reais"
+metaDescricao: "Aprenda o que é DAX no Power BI, a diferença entre Medida e Coluna Calculada e as 6 fórmulas mais cobradas em entrevistas para criar dashboards profissionais."
+categoria: "ferramentas"
+dataPublicacao: "2026-12-02"
+tempoLeituraMin: 10
+imagemCapa: "/images/dax-power-bi-iniciantes.jpg"
+tags: ["Power BI", "DAX", "Análise de Dados", "Business Intelligence", "KPIs", "Dashboards"]
+tipo: "artigo"
+aulasGratuitasUrl: "https://cursos-online.masterproject.com.br/course/11"
+ctaCurso:
+  titulo: "Domine Dados e Indicadores Executivos (3 Aulas Grátis!)"
+  descricao: "Saia das planilhas estáticas e aprenda a construir análises estratégicas que guiam decisões de diretoria."
+  textoBotao: "Assistir às 3 Aulas Grátis"
+  url: "https://cursos-online.masterproject.com.br/course/5"
+---
+
+Quem já sabe montar gráficos básicos no [Power BI](/guias/ferramentas/power-bi-para-gestores) logo descobre que o verdadeiro poder da ferramenta está na linguagem **DAX (Data Analysis Expressions)**. É ela que permite calcular crescimento de vendas em relação ao ano passado, margem de lucro real e metas acumuladas sem alterar a base de dados original.
+
+Se você já conhece as [fórmulas essenciais do Excel](/guias/ferramentas/formulas-excel-mais-cobradas-entrevistas), a curva de aprendizado será rápida. Domine os conceitos e as seis funções abaixo para elevar o nível dos seus painéis.
+
+## Medida vs. Coluna Calculada (Pergunta Clássica de Entrevista)
+
+Antes de decorar fórmulas, entenda onde você deve escrever seu código DAX:
+
+| Critério | Coluna Calculada | Medida (Measure) |
+|---|---|---|
+| **Onde Fica Salva** | Cria uma nova coluna física na tabela | Não ocupa espaço físico; existe apenas no cálculo |
+| **Quando é Calculada** | Apenas quando os dados são atualizados | Em tempo real, toda vez que você clica em um filtro |
+| **Consumo de Memória** | Alto (aumenta o tamanho do arquivo) | Muito baixo (usa processamento apenas na hora do clique) |
+| **Quando Usar** | Categorizar linhas (ex: faixa de preço) | Somas, médias, percentuais e KPIs dos gráficos |
+
+**Regra de Ouro:** Sempre que precisar calcular um indicador para colocar em um cartão ou gráfico, crie uma **Medida**.
+
+## As 6 Fórmulas DAX Que Resolvem 90% dos Painéis
+
+### 1. SUM (Soma Simples)
+Soma todos os valores de uma coluna numérica. É a base para quase todos os outros indicadores.
+* **Sintaxe:** `Faturamento Total = SUM(Vendas[Valor])`
+
+### 2. DISTINCTCOUNT (Contagem Única)
+Conta quantos itens diferentes existem em uma coluna, ignorando repetições. Indispensável para saber quantos clientes únicos compraram no mês, mesmo que cada cliente tenha feito vários pedidos.
+* **Sintaxe:** `Clientes Ativos = DISTINCTCOUNT(Vendas[CPF_Cliente])`
+
+### 3. DIVIDE (Divisão Segura)
+Funciona como a barra `/`, mas evita automaticamente aquele erro feio de divisão por zero (`Infinity` ou `NaN`) quando um filtro não encontra resultados.
+* **Sintaxe:** `Ticket Medio = DIVIDE([Faturamento Total]; [Clientes Ativos]; 0)`
+
+### 4. CALCULATE (A Rainha do DAX)
+É a função mais poderosa do Power BI. Ela altera o contexto de filtro de um cálculo — funciona como um `SOMASES` turbinado do Excel.
+* **Sintaxe:** `Vendas SP = CALCULATE([Faturamento Total]; Clientes[Estado] = "SP")`
+
+### 5. FILTER (Filtros Complexos)
+Usada dentro da função `CALCULATE` quando você precisa aplicar regras avançadas, como filtrar apenas produtos que venderam acima da média ou clientes com atraso superior a 30 dias.
+
+### 6. SAMEPERIODLASTYEAR (Comparação Anual)
+Função de Inteligência de Tempo que compara o resultado do mês atual exatamente com o mesmo mês do ano anterior, facilitando o cálculo de crescimento percentual da empresa.
+* **Sintaxe:** `Vendas Ano Anterior = CALCULATE([Faturamento Total]; SAMEPERIODLASTYEAR(Calendario[Data]))`
+
+---
+
+<FAQ 
+  items={[
+    {
+      pergunta: "Preciso criar uma Tabela Calendário para usar funções de tempo no DAX?",
+      resposta: "Sim! Para que funções como SAMEPERIODLASTYEAR e TOTALYTD funcionem corretamente sem erros, é obrigatório ter uma tabela exclusiva de datas (dCalendario) com datas contínuas conectada à sua tabela principal de vendas ou projetos."
+    }
+  ]} 
+/>

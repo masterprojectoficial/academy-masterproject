@@ -1,0 +1,58 @@
+---
+titulo: "Story Points e Planning Poker: Como Estimar Tarefas no Scrum Sem Erro"
+metaDescricao: "Pare de brigar por estimativas em horas no Scrum. Entenda como funcionam os Story Points, a sequência de Fibonacci e o passo a passo do Planning Poker no Jira."
+categoria: "scrum"
+dataPublicacao: "2026-12-02"
+tempoLeituraMin: 10
+imagemCapa: "/images/story-points-planning-poker.jpg"
+tags: ["Story Points", "Planning Poker", "Scrum", "Jira Software", "Sprint Planning", "Estimativas"]
+tipo: "artigo"
+aulasGratuitasUrl: "https://cursos-online.masterproject.com.br/course/11"
+ctaCurso:
+  titulo: "Domine Sprints, Estimativas e Jira Software (3 Aulas Grátis!)"
+  descricao: "Aprenda a conduzir reuniões de Sprint Planning eficientes, calcular a velocidade real da equipe e gerenciar Backlogs profissionais."
+  textoBotao: "Assistir às 3 Aulas Grátis"
+  url: "https://cursos-online.masterproject.com.br/course/2"
+---
+
+Quando um gestor pergunta a dois desenvolvedores quanto tempo leva para criar uma tela de login, o desenvolvedor sênior responde *"3 horas"* e o desenvolvedor júnior responde *"3 dias"*. Estimar tarefas de software em horas exatas sempre gera atrito, cobranças injustas e atrasos.
+
+Para resolver esse problema, equipes ágeis que usam o [Jira Software](/guias/ferramentas/como-usar-o-jira-guia-completo) abandonaram o relógio e passaram a estimar o esforço relativo utilizando **Story Points** e a dinâmica do **Planning Poker**.
+
+## O Que São Story Points na Prática?
+
+**Story Points (Pontos de História)** são uma unidade de medida relativa que avalia o tamanho de uma [História de Usuário](/guias/scrum/como-escrever-user-stories-historias-de-usuario) considerando três fatores ao mesmo tempo:
+
+1. **Volume de Trabalho (Esforço):** Quantas telas, campos ou regras precisam ser construídos.
+2. **Complexidade Técnica:** Se exige integrar APIs desconhecidas ou lidar com códigos antigos difíceis de mexer.
+3. **Incerteza e Risco:** Se os requisitos estão claros ou se ainda há dúvidas sobre como o sistema vai reagir.
+
+**A Analogia da Corrida:** Correr 5 km em uma pista plana e asfaltada tem esforço 2. Correr os mesmos 5 km subindo uma montanha cheia de pedras sob chuva tem esforço 8. A distância é a mesma, mas a complexidade mudou completamente.
+
+## Por Que Usamos a Sequência de Fibonacci?
+
+No Scrum, não usamos números comuns (1, 2, 3, 4, 5, 6, 7...), mas a **Sequência de Fibonacci adaptada: 1, 2, 3, 5, 8, 13, 21**.
+
+O motivo é psicológico: o cérebro humano é péssimo para diferenciar se uma tarefa difícil leva 14 ou 15 horas. Conforme a tarefa fica maior, o salto entre os números aumenta (de 8 vai direto para 13 e depois 21), forçando a equipe a reconhecer que histórias pontuadas como **13 ou 21** são grandes demais e precisam ser fatiadas antes de entrar na Sprint.
+
+## Como Rodar o Planning Poker em 4 Passos
+
+O **Planning Poker** é uma técnica gamificada usada durante o refinamento do Backlog ou na *Sprint Planning* para evitar que a opinião do líder influencie o restante da equipe:
+
+1. **Leitura da História:** O Product Owner lê a História de Usuário e os Critérios de Aceite, tirando dúvidas técnicas do time.
+2. **Votação Secreta:** Cada integrante da equipe escolhe uma carta (física ou em ferramentas online integradas ao Jira) representando sua pontuação de esforço, sem mostrar aos colegas.
+3. **Revelação Simultânea:** Todos revelam suas cartas ao mesmo tempo. Se todos votaram **5**, a história recebe 5 pontos e o time passa para a próxima.
+4. **Debate dos Extremos:** Se um profissional votou **2** e outro votou **13**, apenas esses dois explicam seus motivos (talvez um tenha lembrado de uma regra de segurança que o outro esqueceu). Após 2 minutos de debate, faz-se uma nova rodada rápida de votação até o consenso.
+
+Ao final de cada ciclo, a soma dos pontos entregues alimenta o gráfico de [Velocity da equipe](/guias/scrum/metricas-ageis-velocity-burndown-lead-time), criando previsibilidade matemática para os próximos meses.
+
+---
+
+<FAQ 
+  items={[
+    {
+      pergunta: "Existe uma tabela oficial convertendo Story Points em horas?",
+      resposta: "Não! Converter 1 Story Point para 4 ou 8 horas destrói o propósito da técnica e volta a gerar pressão por horas trabalhadas. Os pontos medem o esforço relativo entre tarefas da própria equipe — com o tempo, o gráfico de Velocity mostrará naturalmente quantos pontos o time entrega por Sprint."
+    }
+  ]} 
+/>
