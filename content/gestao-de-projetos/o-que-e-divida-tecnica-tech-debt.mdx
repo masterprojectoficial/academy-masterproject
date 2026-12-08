@@ -1,0 +1,54 @@
+---
+titulo: "Dívida Técnica (Tech Debt): Como Explicar ao Chefe Por Que o Sistema Ficou Lento"
+metaDescricao: "Entenda o que é Dívida Técnica (Technical Debt), por que atalhos na programação custam caro e como priorizar correções no Jira sem travar novas entregas."
+categoria: "gestao-de-projetos"
+dataPublicacao: "2026-12-08"
+tempoLeituraMin: 10
+imagemCapa: "/images/divida-tecnica-tech-debt.jpg"
+tags: ["Dívida Técnica", "Tech Debt", "Product Owner", "Scrum Master", "Jira Software", "Engenharia de Software"]
+tipo: "artigo"
+aulasGratuitasUrl: "https://cursos-online.masterproject.com.br/course/11"
+ctaCurso:
+  titulo: "Gerencie Backlogs Técnicos e de Negócios no Jira (3 Aulas Grátis!)"
+  descricao: "Aprenda a equilibrar novas funcionalidades e manutenção técnica para manter equipes ágeis rápidas e previsíveis."
+  textoBotao: "Assistir às 3 Aulas Grátis"
+  url: "https://cursos-online.masterproject.com.br/course/2"
+---
+
+No início de um projeto, a equipe de tecnologia entrega funcionalidades novas toda semana. Seis meses depois, qualquer alteração simples — como mudar a cor de um botão ou adicionar um campo no cadastro — leva duas semanas e quebra outras três telas do sistema.
+
+Quando a diretoria pergunta o motivo da lentidão, os desenvolvedores respondem: *"Estamos pagando os juros da Dívida Técnica"*. Entender esse conceito é obrigatório para qualquer **Product Owner**, **Scrum Master** ou **Gerente de Projetos** que deseja manter o ritmo de entregas sustentável.
+
+## O Que é Dívida Técnica (A Metáfora do Empréstimo Bancário)
+
+Criado por Ward Cunningham (um dos autores do Manifesto Ágil), o termo compara atalhos na construção de software a um **empréstimo financeiro**:
+
+* **O Empréstimo (Velocidade Agora):** Para lançar um [MVP (Produto Mínimo Viável)](/guias/gestao-de-projetos/o-que-e-mvp-produto-minimo-viavel) antes do concorrente ou aproveitar a Black Friday, a equipe decide escrever um código rápido e provisório, pulando testes automatizados ou documentação.
+* **Os Juros (Lentidão Futura):** Se a equipe nunca voltar para arrumar aquele código provisório, cada nova funcionalidade construída por cima dele exigirá mais tempo e esforço. Se a dívida acumular demais, o sistema entra em 'falência técnica' e precisa ser refeito do zero.
+
+## Os 2 Tipos de Dívida Técnica
+
+1. **Dívida Técnica Deliberada (Estratégica):** A diretoria e o PO sabem que estão pegando um atalho consciente para validar uma oportunidade de mercado rápido, mas já agendam uma Sprint futura para limpar o código. É uma decisão saudável de negócios.
+2. **Dívida Técnica Acidental (Falta de Qualidade):** Ocorre por pressa constante, falta de revisão de código, requisitos confusos ou ausência de padrões de arquitetura. Aqui ninguém sabe onde estão os problemas até o sistema cair em horário de pico.
+
+## Como Traduzir Dívida Técnica Para a Diretoria
+
+Diretores financeiros e comerciais não se importam se o código está 'feio' ou 'desatualizado'. Para conseguir aprovação no Backlog do [Jira Software](/guias/ferramentas/como-usar-o-jira-guia-completo), traduza o problema técnico em **impacto financeiro e risco**:
+
+* **Não diga:** *"Precisamos de duas Sprints para refatorar a API de checkout."*
+* **Diga:** *"Do jeito que o checkout está hoje, cada atualização leva o triplo do tempo e temos 40% de risco de o pagamento PIX cair no próximo pico de vendas. Investir uma Sprint agora reduzirá nosso tempo de entrega futuro pela metade."*
+
+## A Regra dos 20% no Backlog do Jira
+
+Product Owners experientes aplicam a **Regra dos 20%**: em toda Sprint, reservam cerca de 15% a 20% da capacidade de pontos da equipe para pagar dívidas técnicas críticas (priorizadas com base na [Matriz GUT](/guias/gestao-de-projetos/matriz-gut-priorizacao-problemas)), garantindo que o produto evolua sem perder velocidade.
+
+---
+
+<FAQ 
+  items={[
+    {
+      pergunta: "Dívida Técnica e Bug são a mesma coisa?",
+      resposta: "Não! Um Bug é um defeito visível onde o sistema não funciona como deveria para o usuário final (ex: botão de compra dá erro). Já a Dívida Técnica é uma fragilidade interna na estrutura do código: o sistema até funciona hoje para o cliente, mas está difícil, lento e caro de manter ou expandir pela equipe de engenharia."
+    }
+  ]} 
+/>
