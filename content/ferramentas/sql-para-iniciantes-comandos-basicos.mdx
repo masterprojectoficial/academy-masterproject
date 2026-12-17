@@ -1,0 +1,118 @@
+---
+titulo: "SQL Para Iniciantes: Os 8 Comandos Mais Cobrados (Com Exemplos Práticos)"
+metaDescricao: "Aprenda SQL do zero com exemplos reais. Domine SELECT, WHERE, GROUP BY, JOIN, INSERT e UPDATE para passar em entrevistas de Dados, TI e Produto."
+categoria: "ferramentas"
+dataPublicacao: "2026-12-17"
+tempoLeituraMin: 11
+imagemCapa: "/images/sql-para-iniciantes-comandos.jpg"
+tags: ["SQL", "Banco de Dados", "Análise de Dados", "Power BI", "Entrevista de Emprego", "Carreira em TI"]
+tipo: "artigo"
+aulasGratuitasUrl: "https://cursos-online.masterproject.com.br/course/11"
+ctaCurso:
+  titulo: "Domine Análise de Dados e Excel Pro (3 Aulas Grátis!)"
+  descricao: "Acelere sua carreira combinando lógica de tabelas, consultas estratégicas e dashboards executivos que guiam decisões."
+  textoBotao: "Assistir às 3 Aulas Grátis"
+  url: "https://cursos-online.masterproject.com.br/course/1"
+---
+
+Enquanto o Excel engasga com mais de um milhão de linhas, os bancos corporativos guardam dezenas de milhões de registros. Para consultar, cruzar e filtrar esses dados direto na fonte, analistas de dados, desenvolvedores, QAs e Product Owners usam uma única linguagem universal: **SQL (Structured Query Language)**.
+
+Se você já entende a lógica de tabelas que mostramos em [Banco de Dados SQL vs NoSQL](/guias/tecnologia/banco-de-dados-sql-vs-nosql), dominar os oito comandos abaixo já resolve grande parte das demandas diárias e dos testes técnicos de entrevista.
+
+## Resumo Rápido dos 8 Comandos SQL
+
+| Comando | Função Principal | Equivalente no Excel |
+|---|---|---|
+| `SELECT` | Escolhe quais colunas mostrar | Selecionar colunas |
+| `WHERE` | Filtra linhas com base em uma regra | Filtro automático |
+| `ORDER BY` + `LIMIT` | Ordena resultados e limita quantas linhas aparecem | Classificar de A–Z / Top 10 |
+| `GROUP BY` | Agrupa dados para somar ou contar por categoria | Tabela Dinâmica |
+| `INNER JOIN` | Cruza informações de duas tabelas diferentes | `PROCV` / `PROCX` |
+| `INSERT INTO` | Adiciona um novo registro na tabela | Inserir nova linha |
+| `UPDATE` | Altera um dado existente | Editar célula |
+| `DELETE` | Apaga registros da tabela | Excluir linha |
+
+## 1. SELECT (Ler Dados)
+Busca colunas específicas de uma tabela. Evite usar `SELECT *` em tabelas gigantes para não sobrecarregar o banco.
+
+```sql
+SELECT nome, email, cidade
+FROM clientes;
+```
+
+## 2. WHERE (Filtrar Linhas)
+Define a condição exata para trazer apenas os registros que importam.
+
+```sql
+SELECT produto, valor
+FROM vendas
+WHERE status = 'PAGO' AND valor >= 500;
+```
+
+## 3. ORDER BY e LIMIT (Montar Rankings)
+Ordena do maior para o menor (`DESC`) ou do menor para o maior (`ASC`) e restringe o total exibido.
+
+```sql
+SELECT nome, total_compras
+FROM clientes
+ORDER BY total_compras DESC
+LIMIT 5;
+```
+
+## 4. GROUP BY com Funções de Agregação
+Resume milhares de linhas usando `COUNT` (contar), `SUM` (somar) ou `AVG` (média) — a mesma lógica das medidas vistas em [DAX no Power BI](/guias/ferramentas/dax-no-power-bi-para-iniciantes).
+
+```sql
+SELECT cidade, COUNT(*) AS total_clientes, SUM(valor) AS faturamento
+FROM vendas
+GROUP BY cidade;
+```
+
+## 5. INNER JOIN (Cruzar Tabelas)
+Liga duas tabelas através de uma chave em comum (como o `cliente_id`), substituindo múltiplos [PROCX no Excel](/guias/ferramentas/formulas-excel-mais-cobradas-entrevistas).
+
+```sql
+SELECT c.nome, p.data_pedido, p.valor_total
+FROM clientes c
+INNER JOIN pedidos p ON c.id = p.cliente_id;
+```
+
+## 6. INSERT INTO (Cadastrar Novo Registro)
+Insere uma nova linha especificando colunas e valores na mesma ordem.
+
+```sql
+INSERT INTO clientes (nome, email, cidade)
+VALUES ('Marina Costa', 'marina@email.com', 'São Paulo');
+```
+
+## 7. UPDATE (Atualizar Registro)
+Modifica informações já salvas. **Atenção:** sempre inclua a cláusula `WHERE` para não sobrescrever a tabela inteira por acidente.
+
+```sql
+UPDATE clientes
+SET cidade = 'Campinas'
+WHERE id = 42;
+```
+
+## 8. DELETE (Remover Registro)
+Apaga linhas que atendem ao filtro. Assim como no `UPDATE`, rodar sem `WHERE` limpa todos os dados da tabela.
+
+```sql
+DELETE FROM carrinhos_abandonados
+WHERE data_criacao < '2025-01-01';
+```
+
+---
+
+<FAQ 
+  items={[
+    {
+      pergunta: "O SQL muda de um banco de dados para outro (MySQL, PostgreSQL, SQL Server)?",
+      resposta: "A base da linguagem (SELECT, WHERE, GROUP BY, JOIN, INSERT, UPDATE e DELETE) é padronizada e praticamente idêntica em todos eles. Apenas pequenos detalhes mudam, como o comando LIMIT (usado em PostgreSQL e MySQL), que no SQL Server é escrito como SELECT TOP 5."
+    },
+    {
+      pergunta: "Qual a diferença entre INNER JOIN e LEFT JOIN?",
+      resposta: "O INNER JOIN traz apenas as linhas que têm correspondência nas duas tabelas ao mesmo tempo. Já o LEFT JOIN mantém todas as linhas da tabela da esquerda e traz os dados da direita quando existirem (preenchendo com NULL onde não houver correspondência)."
+    }
+  ]} 
+/>

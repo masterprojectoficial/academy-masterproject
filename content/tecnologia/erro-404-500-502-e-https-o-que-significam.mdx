@@ -1,0 +1,65 @@
+---
+titulo: "Erro 404, 403, 500, 502 e HTTPS: O Que Significa Cada Código da Internet"
+metaDescricao: "Cansado de esbarrar em telas de Erro 404, 500 ou 502 Bad Gateway? Entenda o que significa cada código HTTP, quem é o culpado e a diferença entre HTTP e HTTPS."
+categoria: "tecnologia"
+dataPublicacao: "2026-12-17"
+tempoLeituraMin: 10
+imagemCapa: "/images/erro-404-500-502-https.jpg"
+tags: ["HTTP", "HTTPS", "Erro 404", "Erro 500", "APIs", "Webhooks", "Tecnologia"]
+tipo: "artigo"
+aulasGratuitasUrl: "https://cursos-online.masterproject.com.br/course/11"
+ctaCurso:
+  titulo: "Entenda os Bastidores de Projetos Digitais e APIs (3 Aulas Grátis!)"
+  descricao: "Fale a mesma língua dos desenvolvedores e QAs. Aprenda gestão ágil, requisitos e fluxos no Jira Software na prática."
+  textoBotao: "Assistir às 3 Aulas Grátis"
+  url: "https://cursos-online.masterproject.com.br/course/2"
+---
+
+Você clica em um link importante e a tela branca exibe **404 Not Found**, **403 Forbidden** ou **502 Bad Gateway**. Esses números não são códigos aleatórios: são **HTTP Status Codes** — respostas padronizadas que todo servidor da internet envia ao seu navegador para dizer se o pedido deu certo ou exatamente onde quebrou.
+
+Entender esses códigos ajuda qualquer usuário comum a resolver falhas de navegação e acelera o trabalho de Product Owners, QAs e analistas que testam [APIs e Webhooks](/guias/tecnologia/webhooks-vs-apis-como-funcionam).
+
+## HTTP vs. HTTPS: O Que o 'S' Muda na Sua Segurança?
+
+Antes do código de resposta, o navegador usa o protocolo **HTTP** para pedir páginas ao servidor:
+* **HTTP (Sem cadeado):** Os dados viajam em texto aberto. Alguém interceptando a rede Wi-Fi consegue ler senhas e formulários digitados.
+* **HTTPS (HyperText Transfer Protocol Secure):** Adiciona uma camada de criptografia (**TLS/SSL**). Mesmo que alguém capture o tráfego, só verá símbolos embaralhados — essencial para evitar golpes como [Phishing e interceptações](/guias/tecnologia/o-que-e-phishing-como-identificar-golpes).
+
+## As 4 Famílias de Códigos HTTP
+
+| Faixa | Categoria | Tradução Simples |
+|---|---|---|
+| **2xx** | Sucesso | Tudo certo! (ex: `200 OK`, `201 Created`) |
+| **3xx** | Redirecionamento | A página mudou de endereço (ex: `301 Moved Permanently`) |
+| **4xx** | Erro do Cliente | Problema no link, login, permissão ou envio de dados |
+| **5xx** | Erro do Servidor | Falha interna no site, servidor ou banco de dados |
+
+## Os 8 Erros Mais Comuns e Como Resolver
+
+### Erros 4xx (A culpa costuma estar na requisição ou permissão)
+* **400 Bad Request:** O site não entendeu o pedido porque faltou um campo obrigatório ou o formato dos dados estava corrompido. *Solução:* revise os dados digitados ou limpe o [cache e os cookies](/guias/tecnologia/o-que-e-cache-e-cookies-como-limpar).
+* **401 Unauthorized:** Você ainda não se identificou. *Solução:* faça login novamente (ou verifique se o token/chave da API expirou).
+* **403 Forbidden:** O site sabe quem você é, mas você **não tem permissão** para abrir aquela página. *Solução:* peça liberação de acesso ao administrador do sistema.
+* **404 Not Found:** A página foi apagada ou o endereço foi digitado errado. *Solução:* confira a URL ou volte para a página inicial do site.
+* **429 Too Many Requests:** Você (ou uma automação) enviou acessos demais em poucos segundos e foi bloqueado temporariamente. *Solução:* aguarde alguns minutos antes de tentar de novo.
+
+### Erros 5xx (A culpa é do servidor do site)
+* **500 Internal Server Error:** Erro genérico no código do servidor ou falha inesperada ao gravar no banco de dados. *Solução:* como usuário, apenas tente mais tarde; como equipe de TI, consulte os logs do servidor.
+* **502 Bad Gateway:** Um servidor intermediário não conseguiu receber uma resposta válida do servidor principal. Muito comum durante atualizações ou quedas de APIs integradas.
+* **503 Service Unavailable:** O site está fora do ar temporariamente por manutenção programada ou excesso extremo de acessos (como em picos de Black Friday).
+* **504 Gateway Timeout:** O servidor demorou tempo demais para responder e o navegador desistiu de esperar — às vezes ligado a falhas de rota ou [resolução de DNS](/guias/tecnologia/o-que-e-dns-e-endereco-ip-como-funciona-internet).
+
+---
+
+<FAQ 
+  items={[
+    {
+      pergunta: "Qual a diferença exata entre Erro 401 e Erro 403?",
+      resposta: "O 401 (Unauthorized) significa que você não provou quem é — falta fazer login ou enviar uma senha válida. Já o 403 (Forbidden) significa que o sistema reconheceu sua conta, mas seu perfil não tem autorização para ver aquele recurso (por exemplo, um funcionário comum tentando abrir o painel financeiro)."
+    },
+    {
+      pergunta: "Um site com cadeado HTTPS é sempre confiável e livre de golpes?",
+      resposta: "Não! O HTTPS garante apenas que a conexão entre você e aquele servidor está criptografada. Golpistas também criam páginas falsas com HTTPS gratuito. Sempre verifique se o endereço (domínio) do site está escrito corretamente antes de digitar senhas ou dados bancários."
+    }
+  ]} 
+/>
