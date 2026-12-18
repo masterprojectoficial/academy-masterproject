@@ -1,0 +1,73 @@
+---
+titulo: "Matriz RACI: 2 Exemplos Prontos Para Copiar (TI e Projetos) + Erros Fatais"
+metaDescricao: "Cansado de 'achei que era você quem ia fazer'? Copie 2 modelos prontos de Matriz RACI para Excel ou Notion e entenda a regra de ouro que evita conflitos."
+categoria: "gestao-de-projetos"
+dataPublicacao: "2026-12-18"
+tempoLeituraMin: 9
+imagemCapa: "/images/matriz-raci-exemplos-prontos.jpg"
+tags: ["Matriz RACI", "Gestão de Projetos", "Governança", "BPMN", "Processos", "Liderança"]
+tipo: "artigo"
+aulasGratuitasUrl: "https://cursos-online.masterproject.com.br/course/11"
+ctaCurso:
+  titulo: "Acabe Com o Jogo de Empurra nos Projetos (3 Aulas Grátis!)"
+  descricao: "Aprenda a definir papéis claros, desenhar processos ponta a ponta com BPMN e entregar projetos complexos com previsibilidade."
+  textoBotao: "Assistir às 3 Aulas Grátis"
+  url: "https://cursos-online.masterproject.com.br/course/4"
+---
+
+O atraso silencioso que mais gera briga em empresas começa na frase: *"Ué, achei que era o seu time que ia aprovar isso!"*. A **Matriz RACI** acaba com essa zona cinzenta em uma única tabela, definindo com clareza quem executa, quem responde pelo resultado e quem apenas precisa ser avisado.
+
+## Significado das 4 Letras (Sem Enrolação)
+
+| Letra | Papel | Na Prática | Limite por Linha |
+|---|---|---|---|
+| **R** | Responsible (Responsável) | Quem coloca a mão na massa e executa a tarefa | 1 ou mais |
+| **A** | Accountable (Aprovador / Dono) | Quem aprova e responde pelo erro ou acerto final | **Apenas 1** (obrigatório) |
+| **C** | Consulted (Consultado) | Especialista ouvido *antes* da decisão (conversa de mão dupla) | Poucos (evita lentidão) |
+| **I** | Informed (Informado) | Recebe aviso apenas *depois* de pronto (via de mão única) | Quantos precisar |
+
+## Modelo 1: Implantação de Sistema / Projeto de TI (Copie Para o Excel)
+
+| Entrega / Atividade | Product Owner | Dev / TI | QA | Diretor / Sponsor | Área Usuária |
+|---|---|---|---|---|---|
+| Levantar requisitos e regras de negócio | **A** | C | I | I | **R** |
+| Escrever User Stories e priorizar Backlog | **R / A** | C | C | I | I |
+| Desenvolver funcionalidades e APIs | I | **R** | I | **A** *(ou Tech Lead)* | I |
+| Executar testes e validar Critérios de Aceite | C | C | **R** | I | **A** *(homologação)* |
+| Aprovar virada de chave (Go-Live) | **R** | C | C | **A** | I |
+| Treinar equipe final no novo processo | C | I | I | I | **R / A** |
+
+*(Observação: onde a equipe técnica é menor, o mesmo profissional acumula `R/A` — executa e responde pela entrega).*
+
+## Modelo 2: Lançamento de Campanha ou Novo Processo Interno
+
+| Entrega / Atividade | Gestor do Projeto | Marketing / Design | Financeiro | Jurídico | Diretoria |
+|---|---|---|---|---|---|
+| Elaborar plano e [cronograma](/guias/gestao-de-projetos/como-fazer-cronograma-de-projeto) | **R / A** | C | C | I | I |
+| Aprovar orçamento da ação | **R** | I | C | I | **A** |
+| Validar contrato / termos e LGPD | **R** | I | I | **A** | I |
+| Produzir criativos e página | **A** | **R** | I | C | I |
+| Publicar e monitorar resultados | **A** | **R** | I | I | I |
+
+## Os 3 Erros Que Transformam a RACI em Burocracia
+
+1. **Dois 'A' na mesma linha:** Quando dois diretores são *Accountable*, nenhum decide rápido — ou pior, um desfaz o que o outro aprovou. **Um único dono por linha.**
+2. **Linha sem nenhum 'R':** Alguém cobra (`A`), todo mundo dá palpite (`C`), mas ninguém executa.
+3. **Excesso de 'C' (Consultados):** Colocar cinco departamentos como *Consulted* trava toda entrega em reuniões infinitas. Se a pessoa não precisa mudar o resultado, rebaixe de `C` para `I`.
+
+Para conectar a matriz diretamente ao dia a dia sem deixá-la morta em um slide, combine a RACI com um plano [5W2H](/guias/gestao-de-projetos/o-que-e-5w2h-plano-de-acao-exemplo) e desenhe as raias de cada área no [diagrama BPMN](/guias/gestao-de-projetos/o-que-e-bpmn-como-mapear-processos).
+
+---
+
+<FAQ
+  items={[
+    {
+      pergunta: "Qual a diferença entre Matriz RACI e piscinas/raias do BPMN?",
+      resposta: "A Matriz RACI mostra o resumo de responsabilidades (quem executa, aprova, opina e é informado) em formato de tabela rápida para projetos e governança. Já o BPMN mostra a sequência exata no tempo, decisões (gateways) e passagem de bastão entre áreas."
+    },
+    {
+      pergunta: "A mesma pessoa pode ser R e A na mesma linha da Matriz RACI?",
+      resposta: "Sim! É comum em equipes enxutas e projetos de pequeno porte. O proibido é haver mais de um 'A' ou nenhum 'R' na mesma linha."
+    }
+  ]}
+/>

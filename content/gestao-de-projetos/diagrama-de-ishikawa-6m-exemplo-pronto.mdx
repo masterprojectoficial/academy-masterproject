@@ -1,0 +1,66 @@
+---
+titulo: "Diagrama de Ishikawa (Espinha de Peixe): Os 6M + Exemplo Pronto Para Copiar"
+metaDescricao: "Aprenda a usar o Diagrama de Ishikawa (Espinha de Peixe) para achar a causa raiz de atrasos e erros. Veja os 6M explicados e um modelo pronto para aplicar."
+categoria: "gestao-de-projetos"
+dataPublicacao: "2026-12-18"
+tempoLeituraMin: 9
+imagemCapa: "/images/diagrama-ishikawa-6m-exemplo.jpg"
+tags: ["Diagrama de Ishikawa", "Espinha de Peixe", "6M", "Causa Raiz", "Qualidade", "Gestão de Projetos"]
+tipo: "artigo"
+aulasGratuitasUrl: "https://cursos-online.masterproject.com.br/course/11"
+ctaCurso:
+  titulo: "Descubra e Elimine Gargalos Operacionais (3 Aulas Grátis!)"
+  descricao: "Combine análise de causa raiz com mapeamento BPMN e gestão de projetos para resolver falhas de vez na sua empresa."
+  textoBotao: "Assistir às 3 Aulas Grátis"
+  url: "https://cursos-online.masterproject.com.br/course/4"
+---
+
+Quando um projeto atrasa ou um cliente cancela por erro no atendimento, a reação mais comum é culpar uma pessoa. O **Diagrama de Ishikawa** (também chamado de **Espinha de Peixe** ou **Diagrama de Causa e Efeito**) força a equipe a olhar além do sintoma superficial e listar todas as causas possíveis em seis categorias padrão (**os 6M**).
+
+## O Que São os 6M do Diagrama de Ishikawa?
+
+Coloque o **problema principal** na ponta direita (a 'cabeça do peixe') e investigue as causas em cada espinha:
+
+| Categoria (6M) | O Que Investigar na Empresa / TI | Exemplos Reais |
+|---|---|---|
+| **Método** | Como o trabalho é feito hoje (regras e processos) | Falta de padrão, etapa manual, ausência de [BPMN](/guias/gestao-de-projetos/o-que-e-bpmn-como-mapear-processos) |
+| **Mão de Obra** | Equipe, treinamento, comunicação e carga | Falta de capacitação, alta rotatividade, papéis confusos |
+| **Máquina** | Sistemas, computadores, servidores e softwares | Planilha travando, ERP lento, servidor fora do ar |
+| **Material** | Insumos, dados de entrada e documentos | Cadastro incompleto, base com erros, arquivo desatualizado |
+| **Medida** | Indicadores, prazos e metas usadas para cobrar | KPI errado, ausência de metas ou relatórios atrasados |
+| **Meio Ambiente** | Ambiente físico, remoto, clima ou mercado | Muitas interrupções no chat, ruído, pressão de fim de mês |
+
+## Exemplo Pronto: Problema 'Aumento de Bugs e Retrabalho Após Entregas'
+
+Copie a estrutura abaixo para rodar um brainstorming rápido de 30 minutos com o time:
+
+* **Efeito / Problema Central:** Aumento de 40% nos chamados de erro após cada atualização do sistema.
+* **Método:** Não existe checklist obrigatório de testes antes da publicação; requisitos chegam vagos no Backlog.
+* **Mão de Obra:** Dois analistas novos entraram sem treinamento no fluxo da equipe; sobrecarga de tarefas simultâneas.
+* **Máquina:** Ambiente de teste desatualizado em relação ao ambiente real; falta de automação de testes.
+* **Material:** Dados fictícios de teste diferentes dos dados reais usados pelos clientes (CPF/CEPs inválidos).
+* **Medida:** A cobrança é feita só por quantidade de telas entregues, ignorando taxa de erro em produção.
+* **Meio Ambiente:** Demandas urgentes entram toda semana interrompendo o foco no [Jira Software](/guias/ferramentas/como-usar-o-jira-guia-completo).
+
+## Como Sair do Diagrama Para a Solução (Sem Parar no Papel)
+
+Listar vinte causas não resolve o problema se você tentar atacar todas ao mesmo tempo. Feche a reunião em três passos:
+
+1. **Circule as 2 ou 3 causas mais prováveis** usando votação da equipe e dados reais de chamados.
+2. **Aplique os 5 Porquês** em cada causa escolhida até chegar na raiz (o motivo real que você consegue corrigir).
+3. **Transforme em ação rastreável:** passe as ações para um plano [5W2H](/guias/gestao-de-projetos/o-que-e-5w2h-plano-de-acao-exemplo) e acompanhe o resultado dentro do [Ciclo PDCA](/guias/gestao-de-projetos/ciclo-pdca-exemplo-pratico-pronto).
+
+---
+
+<FAQ 
+  items={[
+    {
+      pergunta: "Os 6M do Diagrama de Ishikawa funcionam para áreas de serviço, RH e TI?",
+      resposta: "Sim! Embora tenham nascido na indústria, basta adaptar os nomes ao contexto do escritório — por exemplo, 'Máquina' vira sistemas e softwares, e 'Material' vira dados de entrada, contratos ou briefing do cliente. Em serviços, também é comum usar os 4P (Políticas, Procedimentos, Pessoas e Planta/Tecnologia)."
+    },
+    {
+      pergunta: "Qual a diferença entre Diagrama de Ishikawa e os 5 Porquês?",
+      resposta: "O Ishikawa abre o leque de opções para enxergar todas as frentes possíveis de falha (horizontalmente). Já os 5 Porquês aprofundam em uma causa específica (verticalmente) até achar a raiz exata do problema."
+    }
+  ]} 
+/>
