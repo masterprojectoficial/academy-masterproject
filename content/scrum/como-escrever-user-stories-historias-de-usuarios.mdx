@@ -1,0 +1,86 @@
+---
+titulo: "User Stories (Histórias de Usuário): Modelo Pronto + Critérios de Aceite no Jira"
+metaDescricao: "Pare de escrever requisitos confusos que geram retrabalho. Copie o modelo pronto de User Story com Critérios de Aceite (Dado/Quando/Então) e 4 exemplos reais."
+categoria: "scrum"
+dataPublicacao: "2026-12-22"
+tempoLeituraMin: 10
+imagemCapa: "/images/como-escrever-user-stories-jira.jpg"
+tags: ["User Stories", "Product Owner", "Jira Software", "Scrum", "Critérios de Aceite", "Análise de Requisitos"]
+tipo: "artigo"
+aulasGratuitasUrl: "https://cursos-online.masterproject.com.br/course/11"
+ctaCurso:
+  titulo: "Domine o Papel de Product Owner e Backlog no Jira (3 Aulas Grátis!)"
+  descricao: "Aprenda a transformar necessidades de negócio em User Stories claras, priorizar o Backlog e eliminar retrabalho com a equipe técnica."
+  textoBotao: "Assistir às 3 Aulas Grátis"
+  url: "https://cursos-online.masterproject.com.br/course/2"
+---
+
+Quando um pedido chega para a equipe técnica escrito apenas como *"Criar tela de relatório de vendas"*, cada desenvolvedor imagina uma coisa diferente e o analista de QA não sabe o que precisa testar. O resultado é retrabalho garantido na Sprint Review.
+
+No Scrum e no [Jira Software](/guias/ferramentas/como-usar-o-jira-guia-completo), substituímos especificações gigantescas e burocráticas por **User Stories (Histórias de Usuário)** curtas, focadas no valor real para quem usa o sistema.
+
+## A Fórmula Padrão Para Copiar
+
+Toda User Story responde a três perguntas em uma única frase (**Quem**, **O quê** e **Por quê**):
+
+> **Como** [tipo de usuário / persona],  
+> **quero** [ação ou funcionalidade desejada],  
+> **para que** [benefício ou resultado de negócio].
+
+*(Nota: O 'para que' é a parte mais importante — se você não consegue explicar o benefício, talvez essa tarefa nem devesse ser feita).*
+
+## Como Escrever Critérios de Aceite (Formato Gherkin)
+
+A história resume o objetivo; os **Critérios de Aceite** definem as regras exatas para o cartão ser considerado *Pronto (Done)*. O padrão mais claro do mercado usa a estrutura **Dado / Quando / Então**:
+
+* **Dado que** [contexto ou estado inicial do usuário],
+* **Quando** [ação executada no sistema],
+* **Então** [resultado esperado obrigatório].
+
+## 4 Exemplos Prontos de User Stories Para Usar Hoje
+
+### 1. E-commerce / Pagamentos
+* **Título no Jira:** Pagamento instantâneo via PIX no checkout
+* **História:** **Como** cliente comprador, **quero** gerar um código PIX Copia e Cola ao finalizar o carrinho, **para que** meu pedido seja aprovado na hora sem depender de compensação bancária.
+* **Critérios de Aceite:**
+  * **Dado que** estou na tela de pagamento com itens no carrinho, **quando** selecionar a opção PIX, **então** o sistema deve exibir o QR Code e o botão de copiar código com validade de 30 minutos.
+  * **Dado que** o pagamento foi confirmado pelo banco, **quando** o sistema receber a notificação, **então** o status do pedido deve mudar automaticamente para *Pago* e disparar e-mail de confirmação.
+
+### 2. Sistema Financeiro / ERP
+* **Título no Jira:** Exportação de relatório de inadimplência em Excel
+* **História:** **Como** analista financeiro, **quero** filtrar faturas vencidas por período e exportar a lista em `.xlsx`, **para que** eu possa enviar cobranças sem montar planilhas manuais.
+* **Critérios de Aceite:**
+  * **Dado que** estou no painel de contas a receber, **quando** filtrar por data de vencimento e clicar em *Exportar*, **então** o download deve iniciar em até 5 segundos contendo colunas de Cliente, CNPJ, Valor e Dias em Atraso.
+  * **Dado que** não existem faturas vencidas no filtro escolhido, **quando** clicar em *Exportar*, **então** o sistema deve exibir o aviso *"Nenhum registro encontrado para o período"*.
+
+### 3. Aplicativo Mobile / Acesso
+* **Título no Jira:** Recuperação de senha por código temporário
+* **História:** **Como** usuário cadastrado que esqueceu a senha, **quero** receber um código de 6 dígitos no meu e-mail, **para que** eu possa criar uma nova senha e recuperar minha conta sozinho.
+* **Critérios de Aceite:**
+  * **Dado que** informei um e-mail cadastrado na tela *Esqueci minha senha*, **quando** clicar em enviar, **então** devo receber um código válido por 10 minutos.
+  * **Dado que** digitei o código errado 3 vezes seguidas, **quando** tentar a quarta vez, **então** o código deve ser invalidado por segurança.
+
+### 4. Gestão Interna / Dashboards
+* **Título no Jira:** Alerta visual de tarefas atrasadas no painel
+* **História:** **Como** gerente de projetos, **quero** visualizar em vermelho os marcos que ultrapassaram a data prevista, **para que** eu possa agir rapidamente nos gargalos antes de impactar o cliente.
+
+## Checklist INVEST (Antes de Colocar na Sprint)
+
+Antes de estimar com [Story Points e Planning Poker](/guias/scrum/story-points-e-planning-poker-scrum), valide se sua história é:
+* **I**ndependente (não trava outra história básica);
+* **N**egociável (não engessa a solução técnica);
+* **V**aliosa (gera ganho real ao usuário ou negócio);
+* **E**stimável (o time entende o tamanho do esforço);
+* **S**mall / Pequena (cabe dentro de uma única Sprint de 1 a 2 semanas);
+* **T**estável (possui critérios objetivos para o QA aprovar).
+
+---
+
+<FAQ 
+  items={[
+    {
+      pergunta: "Qual a diferença entre Épico, User Story e Tarefa (Task) no Jira?",
+      resposta: "O Épico é um grande objetivo que leva várias Sprints (ex: 'Novo Sistema de Pagamentos'). A User Story é uma fatia funcional entregável ao usuário dentro de uma Sprint (ex: 'Pagar com PIX'). Já a Task ou Sub-task é a divisão técnica interna do time para construir aquela história (ex: 'Criar endpoint na API' e 'Criar botão na tela')."
+    }
+  ]} 
+/>
